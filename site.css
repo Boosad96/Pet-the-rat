@@ -1,0 +1,68 @@
+/* Shared styles for the page content and legal pages. Does not restyle the game stage. */
+:root{
+  color-scheme:light;
+  --paper:#fbf5ec;--ink:#413024;--edge:#d9cfc1;--focus:#925b36;--hover:#eee5d9;
+  --muted:#756456;--mark:#413024;--link:#6b4a32;--teal:#3e6d68;
+  --content-font:Georgia,"Palatino Linotype","Times New Roman",serif;
+  --ui-font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:var(--paper);color:var(--ink);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#101722;--ink:#dfebf3;--edge:#526276;--focus:#b4d9fa;--hover:#293546;
+  --muted:#a0afbf;--mark:#9ec0d8;--link:#b9d4ea;--teal:#8fbfb8;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body.site-page{
+  margin:0;
+  font-family:var(--ui-font);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-text-size-adjust:100%;
+}
+.site-wrap{max-width:42rem;margin:0 auto;padding:1.25rem 1.15rem 3rem}
+.site-header,.site-footer{font-family:var(--ui-font)}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--edge);margin-bottom:1.5rem}
+.site-header a.brand{font-weight:650;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.site-header a.brand:hover,.site-header nav a:hover{color:var(--teal)}
+.site-header nav{display:flex;flex-wrap:wrap;gap:.15rem .7rem;font-size:.88rem}
+.site-header nav a,.site-footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.site-page h1,.site-content h1{font-family:var(--content-font);font-size:1.85rem;line-height:1.25;margin:0 0 .6rem;font-weight:650}
+.site-page h2,.site-content h2{font-family:var(--content-font);font-size:1.35rem;margin:1.7rem 0 .55rem;font-weight:650}
+.site-page h3,.site-content h3{font-size:1.05rem;margin:1.2rem 0 .35rem;font-weight:650}
+.site-page p,.site-content p,.site-page li,.site-content li{font-family:var(--content-font);font-size:1.05rem;line-height:1.65;color:var(--ink)}
+.site-page p,.site-content p{margin:0 0 .9rem}
+.site-page ul,.site-content ul{margin:0 0 1rem;padding-left:1.2rem}
+.site-page a,.site-content a{color:var(--link)}
+.site-footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--edge);font-size:.85rem;color:var(--muted)}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:.2rem .75rem;margin-bottom:.5rem}
+.lede{font-size:1.12rem;color:var(--muted)}
+.faq details{border-top:1px solid var(--edge);padding:.7rem 0}
+.faq details:last-child{border-bottom:1px solid var(--edge)}
+.faq summary{cursor:pointer;font-family:var(--ui-font);font-weight:600;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.faq details p{margin:.45rem 0 0}
+.profile .site-links{margin-top:.15rem}
+.profile .site-links a{padding:4px 6px}
+
+/* Content below the game on the home page. Leaves #viewer / toolbar untouched. */
+#site-content{
+  max-width:42rem;
+  margin:1.75rem auto 0;
+  padding:0 1.15rem 3rem;
+  color:var(--ink);
+}
+#site-content h1{font-family:var(--content-font);font-size:1.85rem;line-height:1.25;margin:0 0 .6rem;font-weight:650}
+#site-content h2{font-family:var(--content-font);font-size:1.35rem;margin:1.7rem 0 .55rem;font-weight:650}
+#site-content p,#site-content li{font-family:var(--content-font);font-size:1.05rem;line-height:1.65}
+#site-content p{margin:0 0 .9rem}
+#site-content ul{margin:0 0 1rem;padding-left:1.2rem}
+#site-content a{color:var(--link)}
+#site-content .lede{font-family:var(--content-font);font-size:1.12rem;color:var(--muted)}
+@media (max-width:520px){
+  .site-header{flex-direction:column;align-items:flex-start}
+  .site-page h1,#site-content h1{font-size:1.55rem}
+}

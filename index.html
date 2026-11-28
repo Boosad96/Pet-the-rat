@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbf5ec">
+<script>
+(() => {
+  const root = document.documentElement, asked = new URLSearchParams(location.search).get('theme');
+  let saved; try { saved = localStorage.getItem('pet-the-cat-theme'); } catch {}
+  const theme = [asked, saved].find(t => t === 'light' || t === 'dark') || 'light';
+  root.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101722' : '#fbf5ec';
+})();
+</script>
+<title>Pet the Rat - Free Online Rat Petting Simulator</title>
+<meta name="description" content="Pet a realistic virtual rat in your browser. Choose a colour, stroke its back or tail, and hear soft, contented bruxing. A free online rat petting simulator — no download needed.">
+<meta name="keywords" content="pet the rat, rat petting simulator, virtual rat, online pet rat, free rat game, bruxing, fancy rat, petting simulator">
+<link rel="canonical" href="https://pet-the-rat.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pet the Rat">
+<meta property="og:title" content="Pet the Rat - Free Online Rat Petting Simulator">
+<meta property="og:description" content="Pet a realistic virtual rat in your browser. Choose a colour, stroke its back or tail, and hear soft, contented bruxing. A free online rat petting simulator — no download needed.">
+<meta property="og:url" content="https://pet-the-rat.pages.dev/">
+<meta property="og:image" content="https://pet-the-rat.pages.dev/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pet the Rat - Free Online Rat Petting Simulator">
+<meta name="twitter:description" content="Pet a realistic virtual rat in your browser. Choose a colour, stroke its back or tail, and hear soft, contented bruxing. A free online rat petting simulator — no download needed.">
+<meta name="twitter:image" content="https://pet-the-rat.pages.dev/og-image.jpg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pet the Rat", "alternateName": "Pet the Rat - Free Online Rat Petting Simulator", "url": "https://pet-the-rat.pages.dev/", "description": "Pet a realistic virtual rat in your browser. Choose a colour, stroke its back or tail, and hear soft, contented bruxing. A free online rat petting simulator \u2014 no download needed.", "applicationCategory": "Game", "genre": "Simulation", "operatingSystem": "Any", "browserRequirements": "Requires a modern browser with JavaScript and WebGL or Canvas.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://pet-the-rat.pages.dev/og-image.jpg", "inLanguage": "en"}</script>
+<!--
+  AdSense snippet location — do not add a publisher ID until you have one.
+  When you are ready, replace ca-pub-XXXXXXXXXXXXXXXX with your real client ID
+  and uncomment the line below. Also update ads.txt at the site root.
+
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23fbf5ec'/%3E%3Cg fill='%23453327' color='%23453327' transform='translate(4 2)'%3E%3Ccircle cx='10.1' cy='8.7' r='2.2'/%3E%3Ccircle cx='21.9' cy='8.7' r='2.2'/%3E%3Cpath d='M16 2.2 11 9.1q-.3 4.8 5 5.6 5.3-.8 5-5.6Z'/%3E%3Cellipse cx='16' cy='18.6' rx='6.3' ry='9'/%3E%3Cpath d='M17 25.2c8.2 3.2 13.2-1 11.6-8.6' fill='none' stroke='%23453327' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
+<style>:where(html){background:#fbf5ec;color-scheme:light}:where(html[data-theme=dark]){background:#101722;color-scheme:dark}</style>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="preload" as="image" href="img/rats/room.webp">
+<link rel="preload" as="image" href="img/rats/kuro.webp">
+<script>window.RAT_SOUND_URL = "sound/brux.wav";</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.6 8.6 0 1 0 10.6 10.6Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.7"/><path d="M12 2.2v2.1m0 15.4v2.1M2.2 12h2.1m15.4 0h2.1M5.1 5.1l1.5 1.5m10.8 10.8 1.5 1.5M5.1 18.9l1.5-1.5m10.8-10.8 1.5-1.5"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><rect x="8.6" y="5.6" width="9.8" height="14.8" rx="2" transform="rotate(48 13.5 13)"/><path d="M3.6 9.8a8 8 0 0 1 7-7m-2.2-1 2.4 1-1.2 2.4"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3.2 9.2h3.9l4.9-4v13.6l-4.9-4H3.2Z"/></symbol>
+  <symbol id="i-muted" viewBox="0 0 24 24"><path d="m15.8 9.2 5 5.6m0-5.6-5 5.6"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 24 24"><path d="M15.8 8.3a5.4 5.4 0 0 1 0 7.4m3.1-10.6a9.8 9.8 0 0 1 0 13.8"/></symbol>
+  <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M4 7h4.6m4.8 0H20M4 17h9.6m4.8 0H20"/><circle cx="11" cy="7" r="2.4"/><circle cx="16" cy="17" r="2.4"/></symbol>
+  <symbol id="i-reload" viewBox="0 0 24 24"><path d="M19.8 10.2A8 8 0 1 0 18.3 17M20 4v6.2h-6.2"/></symbol>
+  <g id="rat-head"><circle cx="10.1" cy="8.7" r="2.2"/><circle cx="21.9" cy="8.7" r="2.2"/><path d="M16 2.2 11 9.1q-.3 4.8 5 5.6 5.3-.8 5-5.6Z"/></g>
+  <g id="rat-tail"><path d="M17 25.2c8.2 3.2 13.2-1 11.6-8.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g>
+  <g id="rat-shape"><use href="#rat-tail"/><ellipse cx="16" cy="18.6" rx="6.3" ry="9"/><use href="#rat-head"/></g>
+</svg>
+<main>
+<section id="viewer" aria-label="Pet the rat">
+  <button id="theme" class="round-button" role="switch" aria-label="Moonlight" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use class="moon" href="#i-moon"/><use class="sun" href="#i-sun"/></svg></button>
+  <div class="playfield">
+    <div id="stage" tabindex="0" aria-keyshortcuts="Space Enter T" role="group" aria-label="Pet the Wild Brown rat" aria-describedby="how-to">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <button id="retry" class="round-button" aria-label="Reload" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reload"/></svg></button>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="swatches" role="group" aria-label="Choose a rat">
+      <button data-rat="kuro" aria-label="Wild Brown" aria-pressed="true"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="mugi" aria-label="Ginger" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="hana" aria-label="Pied" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="shiro" aria-label="White" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="saba" aria-label="Silver" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="hachi" aria-label="Hooded" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="sabi" aria-label="Chocolate" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="gray" aria-label="Gray" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="kiji" aria-label="Black" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+      <button data-rat="siam" aria-label="Siamese" aria-pressed="false"><span class="coat" aria-hidden="true"></span></button>
+    </div>
+    <div class="tools">
+      <button id="proportions-toggle" class="round-button" aria-label="Adjust the rat's size" aria-expanded="false" aria-controls="proportions-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-adjust"/></svg></button>
+      <div id="proportions-panel" role="group" aria-label="Rat proportions" hidden>
+        <div class="slider-row"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#rat-shape" transform="translate(16 16) scale(.65) translate(-16 -16)"/></svg><input id="rat-size" type="range" aria-label="Size" min="0" max="10" step="1" value="5" aria-valuetext="100%"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#rat-shape" transform="translate(16 16) scale(1.05) translate(-16 -16)"/></svg></div>
+        <div class="slider-row"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#rat-tail"/><ellipse cx="16" cy="18.6" rx="4.2" ry="9"/><use href="#rat-head"/></svg><input id="rat-width" type="range" aria-label="Body width" min="0" max="10" step="1" value="5" aria-valuetext="100%"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#rat-tail"/><ellipse cx="16" cy="18.6" rx="9.2" ry="9"/><use href="#rat-head"/></svg></div>
+      </div>
+      <button id="sound" class="round-button" role="switch" aria-label="Petting sound" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-speaker"/><use class="muted" href="#i-muted"/><use class="waves" href="#i-waves"/></svg></button>
+      <button id="expand" class="round-button" aria-label="Enter fullscreen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-full"/></svg></button>
+    </div>
+  </div>
+</section>
+<footer class="credits">
+  <nav aria-label="Related links"><span aria-current="page">Rat</span><span aria-hidden="true"> | </span><a href="https://x.com/SunsetViceClips" target="_blank" rel="noopener noreferrer" aria-label="X @SunsetViceClips">@SunsetViceClips</a></nav>
+  <nav class="site-links" aria-label="Site"><a href="about">About</a><span aria-hidden="true"> · </span><a href="privacy">Privacy Policy</a><span aria-hidden="true"> · </span><a href="terms">Terms</a><span aria-hidden="true"> · </span><a href="contact">Contact</a></nav>
+</footer>
+<p id="how-to" class="visually-hidden">Stroke the head or back to pet the rat. Stroke outward along the tail to stretch it; move back to the left of the base to pet the back again. On a keyboard, press Space to pet the back, or T to pet the tail.</p>
+<p id="notice" class="visually-hidden" aria-live="polite" role="status"></p>
+</main>
+<section id="site-content">
+<h1>Pet the Rat</h1>
+<p class="lede">A free online rat petting simulator. Stroke a realistic rat in your browser — no download, no account, just a quiet moment with a small companion.</p>
+
+<h2>About this game</h2>
+<p>Pet the Rat is a calm, first-person petting toy you can open on a phone or a computer. A rat rests on a sunlit cushion. You use a finger or the mouse to stroke its back, pause at the scruff, or run a hand along its long tail. The hand follows yours, the fur gives a little, and if you have the sound switched on you will hear a soft, contented rat noise — gentle teeth-bruxing over a low hum — that swells while you pet and fades when you stop.</p>
+<p>You can pick from ten coat colours, from wild brown and ginger to hooded, siamese, and black, and nudge the size and body-width sliders until the rat feels right. A moonlight toggle dims the room. Nothing is timed and nothing is scored. It is meant to be a small, relaxing thing: a virtual rat that likes being fussed over.</p>
+
+<h2>How to play</h2>
+<ul>
+<li>Touch or click the rat, then stroke along the head or back to pet it.</li>
+<li>Stroke outward along the tail to hold and stretch it; move back toward the body to pet the coat again.</li>
+<li>On a keyboard, press Space or Enter to pet the back, and T to stroke the tail.</li>
+<li>Tap a colour swatch to change the rat. Use the sliders to adjust size and width.</li>
+<li>The speaker button turns the petting sound on or off. The moon button switches between daylight and moonlight. The expand button opens a fuller or landscape view on a phone.</li>
+</ul>
+<p>If the sound does not start, press the speaker once — browsers often wait for a tap before they will play audio.</p>
+
+<h2>Fun facts about pet rats</h2>
+<p>Fancy rats — the kind people keep as companions — are domesticated brown rats, <em>Rattus norvegicus domestica</em>. They are the same species as the wild brown rat, but many generations of breeding have generally made them more curious around people, more comfortable in a home, and far more varied in colour and coat than their wild relatives.</p>
+<p>Pet rats are intensely social. Wild brown rats live in groups, and a pet kept on its own often becomes withdrawn or anxious. Responsible keepers house them in same-sex pairs or small groups so they can groom, sleep, and play together. They also form real bonds with their humans: many will come when called, ride on a shoulder, and nudge a hand for a scratch behind the ears.</p>
+<p>When a rat is relaxed and happy, it may grind its incisors together in a soft, rapid motion called bruxing. The same jaw muscles can make the eyes bulge and quiver slightly — “boggling” — which looks strange the first time you see it but is usually a good sign. That quiet, contented grinding is the real-life sound this simulator is modelled on. Rats also call to one another in ultrasonic frequencies people cannot hear, and they may squeak audibly when they are startled, hurt, or unhappy.</p>
+<p>They are smarter than the old “sewer rat” stereotype suggests. Fancy rats can learn their names, pick up tricks with a clicker and a treat, run simple agility games, and are readily litter-trained. Their vision is relatively poor; they make sense of the world with smell, whiskers, and hearing, which is one reason a slow, predictable hand feels so reassuring to them.</p>
+<p>A typical pet rat lives about two to three years. That is shorter than a dog or a cat, and it is the hardest part of keeping them. They need a large, well-ventilated cage (not a hamster setup), time out of the cage each day, safe things to chew — their incisors grow continuously — and a diet based on a quality rat or lab block, with vegetables and modest treats. Aromatic softwoods such as pine and cedar bedding, sticky or very sugary junk food, and chocolate are all poor choices.</p>
+<p>Cleanliness is another surprise for people who only know the word “rat” as an insult. Healthy pet rats spend a lot of time grooming themselves and their cage-mates. They are not suited to a dirty cage, and a well-kept enclosure should not smell if it is cleaned regularly. Males are often a little more laid-back; females can be more active; both can be affectionate. None of this makes a wild rat a pet — wild animals belong outdoors — but it does explain why so many people who live with fancy rats describe them as tiny, clever, and surprisingly gentle companions.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details open>
+<summary>Is Pet the Rat free?</summary>
+<p>Yes. The simulator is free to use in your browser. You do not need to create an account or install an app.</p>
+</details>
+<details>
+<summary>Does it work on a phone and on a desktop?</summary>
+<p>Yes. You can pet the rat with a finger on a phone or tablet, or with a mouse or trackpad on a computer. The layout is built to work in a narrow phone viewport and on a wider desktop screen.</p>
+</details>
+<details>
+<summary>What is the sound supposed to be?</summary>
+<p>It is not a cat purr. Real pet rats often grind their teeth when they are relaxed — a behaviour called bruxing — and sometimes their eyes “boggle” at the same time. We synthesized a soft bruxing and chatter mixed with a low, soothing hum, then looped it so it can fade in and out as you pet, the way the original purr used to.</p>
+</details>
+<details>
+<summary>Can I change the rat’s colour or size?</summary>
+<p>Yes. The row of swatches under the cushion offers ten coats, including wild brown, ginger, pied, white, silver, hooded, chocolate, gray, black, and siamese. The sliders let you make the rat a little larger or slimmer.</p>
+</details>
+<details>
+<summary>Will this site show ads?</summary>
+<p>Not at the moment. The site is set up so that Google AdSense could be added later. If ads are enabled, they will be covered by the <a href="privacy">Privacy Policy</a>, including how third-party ad cookies work and how you can opt out.</p>
+</details>
+<details>
+<summary>How do I get in touch?</summary>
+<p>Use the <a href="contact">Contact</a> page. The only address we use is <a href="mailto:7cz1rz5r@mail.grokbot.com">7cz1rz5r@mail.grokbot.com</a>.</p>
+</details>
+</div>
+
+<footer class="site-footer">
+<nav aria-label="Site">
+<a href="about">About</a>
+<a href="privacy">Privacy Policy</a>
+<a href="terms">Terms</a>
+<a href="contact">Contact</a>
+</nav>
+<p>Pet the Rat — a free online rat petting simulator.</p>
+</footer>
+</section>
+</body>
+</html>

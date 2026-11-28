@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pet-the-rat.pages.dev/sitemap.xml

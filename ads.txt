@@ -1,0 +1,5 @@
+# Placeholder ads.txt for Pet the Rat.
+# Google AdSense is not active yet. When you have a publisher ID, replace this
+# file with the official line from your AdSense account, for example:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Do not publish a fake publisher ID.
